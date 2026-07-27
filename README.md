@@ -17,7 +17,7 @@ The bloom pipeline (Buffer B/C/D and the Image buffer) is adapted from sonicethe
 The `image.glsl` shader has been reviewed for correctness:
 
 - **No division by zero** – In `BicubicTexture`, the `s` components are sums of
-  adjacent cubic B-spline weights for `fx ∈ [−0.5, 0.5)`, which are always strictly
+  adjacent cubic B-spline weights for `fx in [-0.5, 0.5)`, which are always strictly
   positive (≈ 0.08 – 0.92).  The later `sx`/`sy` denominators equal the full
   weight sum, which is identically 1.0, so no divide-by-zero is possible.
 - **No overflow** – The Reinhard tonemapping operator (`color / (1.0 + color)`)
